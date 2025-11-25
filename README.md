@@ -13,8 +13,8 @@ Proyecto Java simple que simula una biblioteca temática de Hello Kitty.
 Compilar con javac:
 ```bash
 mkdir -p out
-javac -d out src/main/java/hkapp/*.java
-java -cp out hkapp.Main
+javac -d out src/main/java/happy/*.java
+java -cp out happy.Main
 ```
 
-O usar IDE y ejecutar la clase `hkapp.Main`.
+O usar IDE y ejecutar la clase `happy.Main`.
