@@ -17,11 +17,11 @@ while (true) {
 System.out.println("\n--- Hello Kitty Biblioteca ---");
 System.out.println("1) Añadir libro (tema Hello Kitty)");
 System.out.println("2) Listar libros");
-System.out.println("3) Prestar libro (simulación)");
-System.out.println("4) Devolver libro (simulación)");
+System.out.println("3) Prestar libro (simulacion)");
+System.out.println("4) Devolver libro (simulacion)");
 System.out.println("5) Mostrar libros prestados");
 System.out.println("0) Salir");
-System.out.print("Elige una opción: ");
+System.out.print("Elige una opcion: ");
 String opt = scanner.nextLine().trim();
 switch (opt) {
 case "1":
@@ -40,10 +40,10 @@ case "5":
 showLent();
 break;
 case "0":
-System.out.println("¡Adiós!");
+System.out.println("¡Adios!");
 System.exit(0);
 default:
-System.out.println("Opción inválida, intenta de nuevo.");
+System.out.println("Opción invalida, intenta de nuevo.");
 }
 }
 }
@@ -58,14 +58,14 @@ System.out.println(" Hello Kitty Biblioteca");
 System.out.println();
 }
 private static void seedSampleBooks() {
-addBookInternal("Hello Kitty Adventures", "Yuko Shimizu", 2010, 3);
+addBookInternal("Hello Kitty Adventura", "Yuko ", 2010, 3);
 addBookInternal("Sanrio Stories", "Sanrio Team", 2015, 2);
 }
 private static void addBook() {
-System.out.print("Título: ");
+System.out.print("Titulo: ");
 String title = scanner.nextLine().trim();
 if (title.isEmpty()) {
-System.out.println("Título vacío, cancelado.");
+System.out.println("Titulo vacio, cancelado.");
 return;
 }
 System.out.print("Autor: ");
@@ -86,7 +86,7 @@ copies = Integer.parseInt(scanner.nextLine().trim());
 copies = 1;
 }
 addBookInternal(title, author.isEmpty() ? "Desconocido" : author, year, copies);
-System.out.println("¡Libro añadido con el espíritu de Hello Kitty!");
+System.out.println("¡Libro añadido de Hello Kitty!");
 }
 private static void addBookInternal(String title, String author, Integer year, int copies) {
 Book b = new Book(nextId++, title, author, year, copies, copies);
@@ -97,7 +97,7 @@ System.out.println("\nLista de libros:");
 books.values().forEach(b -> System.out.println(b));
 }
 private static void lendBook() {
-System.out.print("ID del libro a prestar: ");
+System.out.print("ID del libro q se va a prestar: ");
 try {
 int id = Integer.parseInt(scanner.nextLine().trim());
 Book b = books.get(id);
@@ -106,16 +106,16 @@ System.out.println("Libro no encontrado.");
 return;
 }
 if (b.getAvailable() <= 0) {
-System.out.println("No hay copias disponibles.");
+System.out.println("No hay copias disponibles");
 return;
 }
-System.out.print("Nombre del fan que toma el libro: ");
+System.out.print("Nombre del usuario que pide el libro: ");
 String name = scanner.nextLine().trim();
 b.setAvailable(b.getAvailable() - 1);
 b.getLentTo().add(name);
-System.out.println("¡Préstamo realizado! Que lo disfrute ");
+System.out.println("¡Prestamo realizado! Que te diviertas");
 } catch (NumberFormatException e) {
-System.out.println("ID inválido.");
+System.out.println("ID invalido.");
 }
 }
 private static void returnBook() {
@@ -128,20 +128,20 @@ System.out.println("Libro no encontrado.");
 return;
 }
 if (b.getLentTo().isEmpty()) {
-System.out.println("No hay registros de préstamos para este libro.");
+System.out.println("No hay registros de prestamos para este libro.");
 return;
 }
-System.out.println("Préstamos actuales: " + b.getLentTo());
+System.out.println("Prestamos actuales: " + b.getLentTo());
 System.out.print("Nombre del fan que devuelve: ");
 String name = scanner.nextLine().trim();
 if (b.getLentTo().remove(name)) {
 b.setAvailable(b.getAvailable() + 1);
-System.out.println("Devolución registrada. Gracias ");
+System.out.println("Devoluci0n registrada. Gracias ");
 } else {
-System.out.println("Nombre no encontrado en préstamos.");
+System.out.println("Nombre no encontrado en prestamos.");
 }
 } catch (NumberFormatException e) {
-System.out.println("ID inválido.");
+System.out.println("ID invalido.");
 }
 }
 private static void showLent() {

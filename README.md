@@ -1,12 +1,12 @@
-# Hello Kitty Biblioteca (versión divertida sin base de datos)
+# Hello Kitty Biblioteca (version divertida sin base de datos)
 
-Proyecto Java simple que simula una biblioteca temática de Hello Kitty.
+Proyecto Java simple que simula una biblioteca tematica de Hello Kitty.
 
-## Características
+## Caracteristicas
 
 - Interfaz de consola
 - Almacenamiento en memoria (no usa MySQL)
-- Préstamos y devoluciones simuladas por nombre de 'fan'
+- Prestamos y devoluciones simuladas por nombre de usuario
 
 ## Ejecutar
 
